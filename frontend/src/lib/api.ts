@@ -46,16 +46,20 @@ async function request<T>(
   const token = getToken();
 
   const headers = new Headers(options.headers);
+
   headers.set("Content-Type", "application/json");
 
   if (token) {
     headers.set("Authorization", `Bearer ${token}`);
   }
 
-  const response = await fetch(`${API_URL}${endpoint}`, {
-    ...options,
-    headers,
-  });
+  const response = await fetch(
+    `${API_URL}${endpoint}`,
+    {
+      ...options,
+      headers,
+    }
+  );
 
   if (!response.ok) {
     let message = "Something went wrong.";
@@ -66,7 +70,9 @@ async function request<T>(
       if (errorData.message) {
         message = errorData.message;
       }
-    } catch {}
+    } catch {
+      // Ignore JSON parsing errors
+    }
 
     const error: ApiError = {
       status: response.status,
@@ -114,7 +120,7 @@ export const api = {
 
   async logout(): Promise<void> {
     try {
-      await request("/auth/logout", {
+      await request<void>("/auth/logout", {
         method: "POST",
       });
     } finally {
