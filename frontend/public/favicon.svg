@@ -1,0 +1,29 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 64 64"
+  fill="none"
+>
+  <rect width="64" height="64" rx="16" fill="#111827"/>
+
+  <!-- BlogSpace B -->
+  <path
+    d="M20 12H38C45 12 49 16 49 21.5C49 25 47.3 27.8 44.4 29.4
+       C48.2 30.8 51 34 51 38.5C51 45 46.2 50 38.5 50H20V12Z"
+    fill="white"
+  />
+
+  <path
+    d="M28 19V27H37C39.8 27 41 25.3 41 23
+       C41 20.7 39.8 19 37 19H28Z"
+    fill="#111827"
+  />
+
+  <path
+    d="M28 34V43H38C41 43 43 41.2 43 38.5
+       C43 35.8 41 34 38 34H28Z"
+    fill="#111827"
+  />
+
+  <!-- small accent -->
+  <circle cx="48" cy="15" r="3" fill="#60A5FA"/>
+</svg>

@@ -3,7 +3,10 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "BlogSpace",
-  description: "A modern space for ideas worth sharing.",
+  description: "A modern blogging platform for sharing ideas and stories",
+  icons: {
+    icon: "/favicon.svg",
+  },
 };
 
 export default function RootLayout({
