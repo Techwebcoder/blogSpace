@@ -50,16 +50,15 @@ async function request<T>(
   headers.set("Content-Type", "application/json");
 
   if (token) {
-    headers.set("Authorization", `Bearer ${token}`);
+    headers.set("Authorization", "Bearer " + token);
   }
 
-  const response = await fetch(
-    `${API_URL}${endpoint}`,
-    {
-      ...options,
-      headers,
-    }
-  );
+  const url = API_URL + endpoint;
+
+  const response = await fetch(url, {
+    ...options,
+    headers,
+  });
 
   if (!response.ok) {
     let message = "Something went wrong.";
@@ -67,7 +66,10 @@ async function request<T>(
     try {
       const errorData = await response.json();
 
-      if (errorData.message) {
+      if (
+        errorData &&
+        typeof errorData.message === "string"
+      ) {
         message = errorData.message;
       }
     } catch {
@@ -135,7 +137,7 @@ export const api = {
   },
 
   async getPost(id: number): Promise<Post> {
-    return request<Post>(`/posts/${id}`, {
+    return request<Post>("/posts/" + id, {
       method: "GET",
     });
   },
@@ -151,14 +153,14 @@ export const api = {
     id: number,
     data: PostRequest
   ): Promise<Post> {
-    return request<Post>(`/posts/${id}`, {
+    return request<Post>("/posts/" + id, {
       method: "PUT",
       body: JSON.stringify(data),
     });
   },
 
   async deletePost(id: number): Promise<void> {
-    return request<void>(`/posts/${id}`, {
+    return request<void>("/posts/" + id, {
       method: "DELETE",
     });
   },
